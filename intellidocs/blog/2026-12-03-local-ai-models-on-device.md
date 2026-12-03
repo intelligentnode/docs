@@ -111,11 +111,11 @@ A few years ago an app like this would have uploaded the photo library to a serv
 
 Three details make it a good example of the wider trend.
 
-**It is small.** The download is under 8 MB. People expect an app with AI to be heavy, yet this one is lighter than most photo filter apps, which shows that on-device AI does not have to be large.
+**It is small.** The download is under 8 MB. People expect AI to mean a heavy app, and here it is lighter than most photo filters. On-device AI does not have to be large.
 
 **It has no running cost per user.** There is no server to pay for each scan, which is why scanning and sorting can be free.
 
-**Its privacy claim can be tested.** The App Store label says "Data Not Collected". If you put the phone in Airplane Mode, the app still scans and cleans. For an app that reads a whole photo library, this matters more than any feature.
+**Its privacy claim can be tested.** The App Store label says "Data Not Collected". Put the phone in Airplane Mode and the app still scans and cleans. For an app that reads a whole photo library, that matters more than any feature.
 
 You can read <NeatflickLink placement="local-models-article-how">how NeatFlick keeps photos on the iPhone</NeatflickLink>, and our article on [iPhone cleaner apps and privacy](/articles/iphone-cleaner-app-privacy) explains how to check any cleaner app the same way.
 
