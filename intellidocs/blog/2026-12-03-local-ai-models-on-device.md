@@ -100,8 +100,6 @@ A fair warning from our own tests: a model of two billion parameters will not wr
 
 ## A small example of the trend: an iPhone cleaner
 
-Server examples are useful for engineers. The clearest picture of where this is going, though, is in a consumer app.
-
 <NeatflickLink placement="local-models-article-example">NeatFlick is an offline iPhone storage cleaner</NeatflickLink>. A note for transparency: it comes from the developer behind IntelliNode, so we can describe it with confidence. Its job is to find what fills a phone, such as duplicate photos, near-identical shots, blurry pictures and large videos, and help the owner clear it.
 
 ![NeatFlick on an iPhone: the Storage screen shows 10.8 GB ready to clean, split into photos, videos and files, next to the line "Clean everything. 100% private."](/img/articles/local-ai-models-on-device-ai-neatflick.jpg)
