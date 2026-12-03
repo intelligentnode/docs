@@ -104,6 +104,10 @@ Server examples are useful for engineers. The clearest picture of where this is 
 
 <NeatflickLink placement="local-models-article-example">NeatFlick is an offline iPhone storage cleaner</NeatflickLink>. A note for transparency: it comes from the developer behind IntelliNode, so we can describe it with confidence. Its job is to find what fills a phone, such as duplicate photos, near-identical shots, blurry pictures and large videos, and help the owner clear it.
 
+![NeatFlick on an iPhone: the Storage screen shows 10.8 GB ready to clean, split into photos, videos and files, next to the line "Clean everything. 100% private."](/img/articles/local-ai-models-on-device-ai-neatflick.jpg)
+
+*The Storage screen of NeatFlick. The scan behind these numbers runs on the phone.*
+
 A few years ago an app like this would have uploaded the photo library to a server, because that is where the vision models were. NeatFlick does not have a server at all. It uses AI in two places, and both run on the phone:
 
 - **Offline vision for duplicates.** Vision models on the device look at the photos, group the ones that show the same thing, and pick the sharpest copy to keep. Two photos of the same scene are grouped even when they were saved at different sizes.
