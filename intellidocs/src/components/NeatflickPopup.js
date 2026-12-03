@@ -2,9 +2,9 @@ import React, {useEffect, useState} from 'react';
 import styles from './NeatflickPopup.module.css';
 
 // A small dismissible side popup for NeatFlick, an iPhone storage cleaner by the same developer.
-// On an iPhone or iPad the button opens the App Store; on any other device it opens the NeatFlick
-// web page. The web link is a plain followed link and is in the server-rendered HTML, so it also
-// works as a backlink. Closing the popup or clicking it hides it for 24 hours.
+// On an Apple device (iPhone, iPad or Mac) the button opens the App Store; on any other device it
+// opens the NeatFlick web page. It is an ad, so its links carry rel="sponsored"; the followed links to NeatFlick live
+// in the articles. Closing the popup or clicking it hides it for 24 hours.
 // Google Analytics gets three events: neatflick_popup_view, neatflick_popup_click (with the
 // platform and the link) and neatflick_popup_close.
 const STORAGE_KEY = 'neatflick_popup_snoozed_until';
@@ -24,10 +24,12 @@ function track(name, params = {}) {
   }
 }
 
-function isAppleMobile() {
+// Apple devices (iPhone, iPad and Mac, whatever the browser) go straight to the App Store.
+// Android, Windows and everything else go to the NeatFlick web page.
+function isAppleDevice() {
   const ua = window.navigator.userAgent || '';
-  // iPadOS reports itself as a Mac, so a Mac with a touch screen counts as an iPad.
-  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && window.navigator.maxTouchPoints > 1);
+  if (/Android/i.test(ua)) return false;
+  return /iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua);
 }
 
 function snooze() {
@@ -51,11 +53,11 @@ export default function NeatflickPopup() {
       /* storage blocked, show it */
     }
     if (snoozed) return undefined;
-    const apple = isAppleMobile();
+    const apple = isAppleDevice();
     setIos(apple);
     const timer = setTimeout(() => {
       setVisible(true);
-      track('neatflick_popup_view', {platform: apple ? 'ios' : 'web'});
+      track('neatflick_popup_view', {platform: apple ? 'apple' : 'web'});
     }, SHOW_AFTER_MS);
     return () => clearTimeout(timer);
   }, []);
@@ -63,13 +65,13 @@ export default function NeatflickPopup() {
   function close() {
     setVisible(false);
     snooze();
-    track('neatflick_popup_close', {platform: ios ? 'ios' : 'web'});
+    track('neatflick_popup_close', {platform: ios ? 'apple' : 'web'});
   }
 
   function open() {
     snooze();
     setVisible(false);
-    track('neatflick_popup_click', {platform: ios ? 'ios' : 'web', link_url: ios ? APP_STORE_URL : WEB_URL});
+    track('neatflick_popup_click', {platform: ios ? 'apple' : 'web', link_url: ios ? APP_STORE_URL : WEB_URL});
   }
 
   return (
@@ -87,14 +89,14 @@ export default function NeatflickPopup() {
         </div>
       </div>
       <p className={styles.text}>
-        <a href={WEB_URL} className={styles.name}>NeatFlick</a> uses on-device AI to find duplicate, blurry and
+        <a href={WEB_URL} className={styles.name} rel="sponsored" onClick={() => track('neatflick_popup_click', {platform: ios ? 'apple' : 'web', link_url: WEB_URL, placement: 'name'})}>NeatFlick</a> uses on-device AI to find duplicate, blurry and
         similar photos and large videos. Your photos never leave your phone.
       </p>
       <a
         className={styles.cta}
         href={ios ? APP_STORE_URL : WEB_URL}
         target="_blank"
-        rel="noopener"
+        rel="sponsored noopener"
         onClick={open}>
         {ios ? 'Get it on the App Store' : 'See how NeatFlick works'}
       </a>
