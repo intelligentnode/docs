@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d">
+<title id="t">Two ways a cleaner app can compare your photos</title>
+<desc id="d">Your photo library is on the left. One path goes to a model on the phone and stays there. The other path leaves the phone for a company server.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A9CC7"/></marker></defs>
+<rect width="760" height="250" fill="#FFFFFF"/>
+<rect x="30" y="85" width="190" height="80" rx="40" fill="#8B6FE0" fill-opacity="0.09" stroke="#8B6FE0" stroke-opacity="0.8" stroke-width="1.5"/>
+<text x="125" y="120" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1B2540" text-anchor="middle">Your photos</text>
+<text x="125" y="143" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6680" text-anchor="middle">on the iPhone</text>
+<rect x="470" y="25" width="260" height="80" rx="16" fill="#119C88" fill-opacity="0.09" stroke="#119C88" stroke-opacity="0.8" stroke-width="1.5"/>
+<text x="600" y="60" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1B2540" text-anchor="middle">Model on the phone</text>
+<text x="600" y="83" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6680" text-anchor="middle">photos stay on the device</text>
+<rect x="470" y="145" width="260" height="80" rx="16" fill="#2F80ED" fill-opacity="0.09" stroke="#2F80ED" stroke-opacity="0.9" stroke-width="1.5"/>
+<text x="600" y="180" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1B2540" text-anchor="middle">Company server</text>
+<text x="600" y="203" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5B6680" text-anchor="middle">photos are uploaded</text>
+<path d="M 222 112 C 330 100, 370 70, 466 66" fill="none" stroke="#8A9CC7" stroke-width="1.8" marker-end="url(#head)"/>
+<path d="M 222 138 C 330 150, 370 180, 466 184" fill="none" stroke="#8A9CC7" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#head)"/>
+</svg>
