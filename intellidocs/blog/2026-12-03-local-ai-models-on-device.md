@@ -117,7 +117,7 @@ Three details make it a good example of the wider trend.
 
 **Its privacy claim can be tested.** The App Store label says "Data Not Collected". Put the phone in Airplane Mode and the app still scans and cleans. For an app that reads a whole photo library, that matters more than any feature.
 
-You can read <NeatflickLink placement="local-models-article-how">how NeatFlick keeps photos on the iPhone</NeatflickLink>, and our article on [iPhone cleaner apps and privacy](/articles/iphone-cleaner-app-privacy) explains how to check any cleaner app the same way.
+You can read <NeatflickLink placement="local-models-article-how">how NeatFlick keeps photos on the iPhone</NeatflickLink> on its page.
 
 ## What to do with this
 
