@@ -1,18 +1,26 @@
-/* Flat side card: white surface, thin border, one blue button. No gradient, no emoji. */
+/* A side card in NeatFlick's own colors: warm paper, dark ink and its orange for the one button.
+   Flat color only, no gradient and no emoji. The colors are fixed, so it reads the same in the
+   light and dark themes. */
 .popup {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 1000;
-  width: 340px;
+  width: 348px;
   max-width: calc(100vw - 32px);
-  padding: 18px 18px 16px;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 12px;
-  background: var(--ifm-background-surface-color, #fff);
-  color: var(--ifm-font-color-base);
-  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  padding: 18px;
+  border: 1px solid #ead9c4;
+  border-radius: 16px;
+  background: #fbf4ea;
+  color: #1c1a17;
+  box-shadow: 0 1px 2px rgba(60, 38, 16, 0.06), 0 12px 28px rgba(60, 38, 16, 0.14);
   animation: nfSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* article pages: bottom left, clear of the signup form in the right column */
+.left {
+  right: auto;
+  left: 20px;
 }
 
 .popup[hidden] {
@@ -39,62 +47,88 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  padding-right: 24px;
+  padding-right: 26px;
 }
 
 .icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(60, 38, 16, 0.18);
 }
 
 .kicker {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ifm-color-emphasis-600);
+  letter-spacing: 0.02em;
+  color: #c2491f;
 }
 
 .title {
-  margin: 2px 0 0;
-  font-size: 16px;
+  margin: 1px 0 0;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #1c1a17;
 }
 
 .text {
   margin: 12px 0 14px;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--ifm-color-emphasis-800);
+  color: #5c5348;
 }
 
 .name {
   font-weight: 600;
-  color: inherit;
+  color: #1c1a17;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: #d9bfa0;
+  text-underline-offset: 3px;
+}
+
+.name:hover {
+  color: #c2491f;
 }
 
 .cta {
-  display: block;
-  padding: 9px 14px;
-  border-radius: 8px;
-  background: var(--ifm-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 11px;
+  background: #d8532a;
   color: #fff;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
-  text-align: center;
   text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s ease;
 }
 
 .cta:hover {
   color: #fff;
   text-decoration: none;
-  background: var(--ifm-color-primary-dark);
+  background: #c2491f;
+}
+
+.cta:hover svg {
+  transform: translateX(2px);
+}
+
+.cta:focus-visible,
+.close:focus-visible {
+  outline: 2px solid #1c1a17;
+  outline-offset: 2px;
 }
 
 .close {
@@ -107,13 +141,13 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: var(--ifm-color-emphasis-600);
+  color: #8a7d6d;
   cursor: pointer;
 }
 
 .close:hover {
-  background: var(--ifm-color-emphasis-200);
-  color: var(--ifm-font-color-base);
+  background: #f0e3d1;
+  color: #1c1a17;
 }
 
 .close svg {
@@ -123,7 +157,8 @@
 }
 
 @media (max-width: 480px) {
-  .popup {
+  .popup,
+  .left {
     right: 12px;
     left: 12px;
     bottom: 12px;
