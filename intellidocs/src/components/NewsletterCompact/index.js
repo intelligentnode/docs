@@ -13,12 +13,25 @@ import styles from './styles.module.css';
 // the same words as the Kit form's own success message
 const SUCCESS = 'Almost there. Check your inbox to confirm your email. If it is not there, look in spam.';
 
+// The offer on guides that have a downloadable example (codeUrl). It is a test against the
+// general line: the reader gets the code right after signing up, on this page.
+const CODE_TITLE = 'Get the full code for this guide.';
+const CODE_LEAD = 'Enter your email to download the complete, tested files. You will also get our new guides on AI agents, RAG and MCP apps.';
+const CODE_SUCCESS = 'We also sent you an email. Confirm it to get the next guides.';
+
+function sendCodeDownloadEvent() {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'guide_code_download', {page_path: window.location.pathname, transport_type: 'beacon'});
+  }
+}
+
 // A small newsletter form for places where readers are, not only at the end of a page:
 // after an article's intro (placement="article") and under "On this page" (placement="toc").
 // It does not load Kit's script. It posts to the same Kit endpoint the way Kit's own script
 // does (JSON, from this origin) and shows the result in place. Before the page's JavaScript
 // runs, or if that request fails, it is a plain form that posts to Kit directly.
-export default function NewsletterCompact({placement}) {
+export default function NewsletterCompact({placement, codeUrl}) {
+  const offer = codeUrl ? 'code' : 'newsletter';
   const inputId = useId();
   const titleId = useId();
   const [state, setState] = useState('idle'); // idle | sending | done
@@ -47,16 +60,16 @@ export default function NewsletterCompact({placement}) {
     }
     if (!result) {
       // the in-page request failed: send the plain form to Kit instead
-      sendSignUpEvent(placement);
+      sendSignUpEvent(placement, offer);
       form.submit();
       return;
     }
     if (result.status === 'success') {
-      sendSignUpEvent(placement);
+      sendSignUpEvent(placement, offer);
       setState('done');
     } else if (result.status === 'quarantined' && result.url) {
       // Kit wants a quick check that a person is signing up
-      sendSignUpEvent(placement);
+      sendSignUpEvent(placement, offer);
       window.location.assign(result.url);
     } else {
       setState('idle');
@@ -67,10 +80,17 @@ export default function NewsletterCompact({placement}) {
   return (
     <aside className={clsx(styles.box, styles[placement])} aria-labelledby={titleId}>
       <p id={titleId} className={styles.title}>
-        {NEWSLETTER_TITLE}
+        {codeUrl ? CODE_TITLE : NEWSLETTER_TITLE}
       </p>
-      {placement === 'article' && <p className={styles.lead}>{NEWSLETTER_LEAD}</p>}
-      {state === 'done' ? (
+      {placement === 'article' && <p className={styles.lead}>{codeUrl ? CODE_LEAD : NEWSLETTER_LEAD}</p>}
+      {state === 'done' && codeUrl ? (
+        <p className={styles.done} role="status">
+          <a className={styles.download} href={codeUrl} download onClick={sendCodeDownloadEvent}>
+            Download the code (.zip)
+          </a>{' '}
+          {CODE_SUCCESS}
+        </p>
+      ) : state === 'done' ? (
         <p className={styles.done} role="status">
           {SUCCESS}
         </p>
@@ -91,7 +111,7 @@ export default function NewsletterCompact({placement}) {
             required
           />
           <button className={styles.button} type="submit" disabled={state === 'sending'}>
-            {state === 'sending' ? 'Subscribing…' : BUTTON_TEXT}
+            {state === 'sending' ? 'Subscribing…' : codeUrl ? 'Get the code' : BUTTON_TEXT}
           </button>
         </form>
       )}

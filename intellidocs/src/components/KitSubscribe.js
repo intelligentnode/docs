@@ -11,13 +11,15 @@ export const BUTTON_TEXT = 'Subscribe';
 export const PLACEHOLDER = 'you@company.com';
 
 // The Google Analytics sign_up event. placement says which form it came from (header, card,
-// article or toc), so the forms can be compared in Analytics.
-export function sendSignUpEvent(placement) {
+// article or toc), so the forms can be compared in Analytics. offer says which line it showed.
+export function sendSignUpEvent(placement, offer = 'newsletter') {
   if (typeof window.gtag === 'function') {
     // beacon, so the event still goes out when the plain form leaves the page for Kit
     window.gtag('event', 'sign_up', {
       method: 'newsletter',
       placement,
+      // which line the form showed: the general newsletter line or the code for the guide
+      offer,
       page_path: window.location.pathname,
       transport_type: 'beacon',
     });
