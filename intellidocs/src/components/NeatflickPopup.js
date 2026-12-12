@@ -1,10 +1,14 @@
 import React, {useEffect, useState} from 'react';
+import clsx from 'clsx';
+import {useLocation} from '@docusaurus/router';
+import {isArticlePage} from '@site/src/utils/articles';
 import styles from './NeatflickPopup.module.css';
 
 // A small dismissible side popup for NeatFlick, an iPhone storage cleaner by the same developer.
 // On an Apple device (iPhone, iPad or Mac) the button opens the App Store; on any other device it
 // opens the NeatFlick web page. It is an ad, so its links carry rel="sponsored"; the followed links to NeatFlick live
 // in the articles. Closing the popup or clicking it hides it for 24 hours.
+// On article pages it sits at the bottom left, so it does not cover the signup form in the right column.
 // Google Analytics gets three events: neatflick_popup_view, neatflick_popup_click (with the
 // platform and the link) and neatflick_popup_close.
 const STORAGE_KEY = 'neatflick_popup_snoozed_until';
@@ -41,6 +45,7 @@ function snooze() {
 }
 
 export default function NeatflickPopup() {
+  const {pathname} = useLocation();
   const [visible, setVisible] = useState(false);
   const [ios, setIos] = useState(false);
 
@@ -75,22 +80,22 @@ export default function NeatflickPopup() {
   }
 
   return (
-    <aside className={styles.popup} hidden={!visible} aria-label="NeatFlick, an iPhone storage cleaner">
+    <aside className={clsx(styles.popup, isArticlePage(pathname) && styles.left)} hidden={!visible} aria-label="NeatFlick, an iPhone storage cleaner">
       <button type="button" className={styles.close} aria-label="Close" onClick={close}>
         <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
           <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </button>
       <div className={styles.head}>
-        <img className={styles.icon} src={ICON_URL} alt="" width="44" height="44" loading="lazy" />
+        <img className={styles.icon} src={ICON_URL} alt="" width="48" height="48" loading="lazy" />
         <div>
-          <p className={styles.kicker}>iPhone app</p>
+          <p className={styles.kicker}>NeatFlick for iPhone</p>
           <p className={styles.title}>Clean up space on your iPhone</p>
         </div>
       </div>
       <p className={styles.text}>
-        <a href={WEB_URL} className={styles.name} rel="sponsored" onClick={() => track('neatflick_popup_click', {platform: ios ? 'apple' : 'web', link_url: WEB_URL, placement: 'name'})}>NeatFlick</a> uses on-device AI to find duplicate, blurry and
-        similar photos and large videos. Your photos never leave your phone.
+        <a href={WEB_URL} className={styles.name} rel="sponsored" onClick={() => track('neatflick_popup_click', {platform: ios ? 'apple' : 'web', link_url: WEB_URL, placement: 'name'})}>NeatFlick</a> finds duplicate photos and large videos
+        with on-device AI. Fully offline.
       </p>
       <a
         className={styles.cta}
@@ -99,6 +104,9 @@ export default function NeatflickPopup() {
         rel="sponsored noopener"
         onClick={open}>
         {ios ? 'Get it on the App Store' : 'See how NeatFlick works'}
+        <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+          <path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </a>
     </aside>
   );
