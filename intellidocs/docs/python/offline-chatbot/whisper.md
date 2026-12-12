@@ -10,6 +10,8 @@ keywords: ["python whisper offline","pypi whisper offline","whisper tiny offline
 
 You can use Whisper models offline for speech recognition. They work entirely on your local machine, supporting both **English-only** and **multilingual** variants. The module supports long audio files and user prompts.
 
+New to this? The guide [Offline speech to text in Python](/articles/offline-speech-to-text-python) walks through a first file and a whole folder of recordings, with a downloadable example.
+
 ### Does the package include the Whisper weights?
 
 Not inside the pip package. `pip install intelli[offline]` installs the code only, which keeps the package small. You have two ways to get the weights:

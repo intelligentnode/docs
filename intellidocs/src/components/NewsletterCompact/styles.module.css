@@ -162,3 +162,15 @@
 .toc .done {
   font-size: 13px;
 }
+
+/* the download link shown after signing up on a guide that offers its code */
+.download {
+  color: #1d1d1f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.download:hover {
+  color: #1a66c9;
+}

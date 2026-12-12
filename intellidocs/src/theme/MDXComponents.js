@@ -8,10 +8,12 @@ import MDXComponents from '@theme-original/MDXComponents';
 import NewsletterCompact from '@site/src/components/NewsletterCompact';
 import NeatflickLink from '@site/src/components/NeatflickLink';
 import {isArticlePage} from '@site/src/utils/articles';
+import {guideCodeFor} from '@site/src/data/guideCode';
 
 function NewsletterInline() {
   const {pathname} = useLocation();
-  return isArticlePage(pathname) ? <NewsletterCompact placement="article" /> : null;
+  // guides with a downloadable example offer the code; the others keep the general line
+  return isArticlePage(pathname) ? <NewsletterCompact placement="article" codeUrl={guideCodeFor(pathname)} /> : null;
 }
 
 export default {
