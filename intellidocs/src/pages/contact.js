@@ -6,6 +6,7 @@ import styles from './simple.module.css';
 
 const TEAM_EMAIL = 'intellinode.comp@gmail.com';
 const ALEX_EMAIL = 'alex@intellinode.ai';
+const AHMAD_SITE = 'https://ahmadai.com/';
 
 export default function Contact() {
   return (
@@ -29,6 +30,9 @@ export default function Contact() {
           <section className={styles.tile}>
             <h2>Write to Alex</h2>
             <a href={`mailto:${ALEX_EMAIL}`}>{ALEX_EMAIL}</a>
+            {/* a plain followed link, so it also counts as a backlink to ahmadai.com */}
+            <h2 className={styles.subhead}>Contact Ahmad Albarqawi</h2>
+            <a href={AHMAD_SITE}>ahmadai.com</a>
           </section>
           <section className={styles.tile}>
             <h2>Share your AI use case</h2>
