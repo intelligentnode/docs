@@ -5,6 +5,11 @@
   --muted: #6e6e73;
   --action: #1d1d1f;
 
+  /* Fill the screen width and never grow past it. Without width and min-width the page sized
+     itself to its widest content, about 672px, so phones got a sideways scroll. */
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   max-width: 980px;
   margin: 0 auto;
   padding: 72px 20px 88px;
