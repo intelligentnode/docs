@@ -564,3 +564,78 @@
     font-size: 19px;
   }
 }
+
+/* Plugin and MCP services: a paper band after the features. Lead text on 7 columns, the brand
+   graph (your brand to ChatGPT and Claude) on the right 5. Prices live on the services page. */
+.services {
+  border-top: 1px solid var(--hair);
+  padding: 64px 0 72px;
+  background: var(--paper);
+}
+
+.servicesLead {
+  grid-column: 1 / span 7;
+}
+
+.servicesLead h2 {
+  margin: 0;
+  max-width: 16em;
+  font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.servicesLead p {
+  margin: 16px 0 28px;
+  max-width: 34em;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.servicesButton,
+.servicesButton:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.servicesButton:hover {
+  background: #3a3a3c;
+}
+
+.servicesButton svg {
+  width: 14px;
+  height: 14px;
+}
+
+.servicesVisual {
+  grid-column: 8 / span 5;
+  align-self: center;
+}
+
+@media (max-width: 996px) {
+  .servicesLead,
+  .servicesVisual {
+    grid-column: 1 / -1;
+  }
+  .servicesVisual {
+    margin-top: 40px;
+  }
+  .servicesLead h2 {
+    font-size: 28px;
+  }
+}

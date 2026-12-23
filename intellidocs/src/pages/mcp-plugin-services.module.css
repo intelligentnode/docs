@@ -1,0 +1,391 @@
+/* The services page, in the home page's quiet style: white and warm paper bands, dark ink,
+   one blue for links, Inter Tight only for headings. Flat colors, no gradients. */
+
+.page {
+  --max: 1100px;
+  --gutter: 32px;
+  --paper: #fbfaf7;
+  --ink: #1d1d1f;
+  --muted: #5e5e63;
+  --soft: #6e6e73;
+  --line: #d2d2d7;
+  --hair: #e6e3dc;
+  --pen: #1a66c9;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: #fff;
+}
+
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero {
+  padding: 88px 0 72px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* header: copy on the left, the brand graph on the right */
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: 48px;
+  align-items: center;
+}
+
+/* the graph a little larger than on the home page */
+.heroVisual {
+  zoom: 1.12;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+}
+
+.title,
+.h2,
+.cardTitle,
+.steps h3 {
+  font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.title {
+  margin: 0;
+  max-width: 14em;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 22px 0 32px;
+  max-width: 34em;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.primary,
+.primary:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: #3a3a3c;
+}
+
+.primary svg,
+.cardButton svg {
+  width: 14px;
+  height: 14px;
+}
+
+.section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.paper {
+  background: var(--paper);
+}
+
+.h2 {
+  margin: 0 0 28px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* heading on the left, text on the right */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 48px;
+}
+
+.split .h2 {
+  margin: 0;
+}
+
+.prose p,
+.faq p {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.prose a,
+.faq a {
+  color: var(--pen);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.featured {
+  border: 2px solid var(--ink);
+  padding: 27px;
+}
+
+.tag {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.price {
+  margin: 8px 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.audience {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.bullets {
+  flex: 1;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding: 8px 0 8px 22px;
+  border-top: 1px solid var(--hair);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* a small check, drawn with borders */
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(-45deg);
+}
+
+.cardButton,
+.cardButton:hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 11px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cardButton:hover {
+  background: var(--paper);
+}
+
+.cardButtonDark,
+.cardButtonDark:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.cardButtonDark:hover {
+  background: #3a3a3c;
+}
+
+.note {
+  margin: 24px 0 0;
+  max-width: 46em;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepNum {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.faq h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq > div + div {
+  margin-top: 22px;
+}
+
+.closing {
+  border-bottom: 0;
+}
+
+.closingText {
+  margin: -12px 0 28px;
+  max-width: 40em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 996px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heroVisual {
+    zoom: 1;
+    margin-top: 40px;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split .h2 {
+    margin-bottom: 20px;
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    --gutter: 16px;
+  }
+  .hero {
+    padding: 56px 0 48px;
+  }
+  .title {
+    font-size: 38px;
+  }
+  .lead {
+    font-size: 18px;
+  }
+  .section {
+    padding: 52px 0;
+  }
+  .h2 {
+    font-size: 26px;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .primary {
+    max-width: 100%;
+  }
+}
+
+[data-theme='dark'] .page {
+  --paper: #1c1c1e;
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --soft: #8e8e93;
+  --line: #3a3a3c;
+  --hair: #2c2c2e;
+  --pen: #6ea8ff;
+  background: #000;
+}
+
+[data-theme='dark'] .card {
+  background: #111;
+}
+
+[data-theme='dark'] .primary,
+[data-theme='dark'] .cardButtonDark,
+[data-theme='dark'] .tag {
+  color: #000;
+}

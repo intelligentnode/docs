@@ -18,3 +18,19 @@ export function onRouteDidUpdate({location, previousLocation}) {
     window.gtag('event', 'page_view');
   });
 }
+
+// The "Plugins & MCP" nav link is set in docusaurus.config.js, where it cannot take an onClick,
+// so its clicks are counted here: the same services_click event as the other calls to action.
+if (typeof window !== 'undefined') {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest && event.target.closest('a.navbar-services');
+    if (link && typeof window.gtag === 'function') {
+      window.gtag('event', 'services_click', {
+        placement: 'nav',
+        page_path: window.location.pathname,
+        link_url: link.href,
+        transport_type: 'beacon',
+      });
+    }
+  });
+}

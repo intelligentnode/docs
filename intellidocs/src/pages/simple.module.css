@@ -65,6 +65,17 @@
   margin-top: 24px;
 }
 
+.tile .note {
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.tile .note a {
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .tile p {
   margin: 0;
   font-size: 17px;

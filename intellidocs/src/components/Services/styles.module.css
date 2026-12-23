@@ -1,0 +1,199 @@
+/* The article box: a quiet bordered note, the same paper tone as the home page, one text link. */
+.box {
+  margin: 32px 0 0;
+  padding: 20px 22px;
+  border: 1px solid #e6e3dc;
+  border-radius: 14px;
+  background: #fbfaf7;
+  color: #1d1d1f;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.text {
+  margin: 6px 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #5e5e63;
+}
+
+.link,
+.link:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a66c9;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link svg {
+  width: 13px;
+  height: 13px;
+}
+
+[data-theme='dark'] .box {
+  border-color: #3a3a3c;
+  background: #1c1c1e;
+  color: #f5f5f7;
+}
+
+[data-theme='dark'] .text {
+  color: #a1a1a6;
+}
+
+/* The brand graph on the home page: one card, origin on the left, two targets on the right. */
+.graph {
+  display: grid;
+  grid-template-columns: auto 62px 1fr;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1px solid #d2d2d7;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.origin {
+  min-width: 112px;
+  padding: 12px 14px;
+  border: 1px solid #c7c7cc;
+  border-radius: 10px;
+  background: #fbfaf7;
+  text-align: center;
+}
+
+.origin strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1d1d1f;
+}
+
+.origin code {
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  color: #1a66c9;
+}
+
+.wires {
+  display: block;
+  width: 62px;
+  height: 96px;
+  overflow: visible;
+}
+
+.wire {
+  fill: none;
+  stroke: #8e8e93;
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  animation: wireFlow 1.6s linear infinite;
+}
+
+@keyframes wireFlow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.packetBlue,
+.endBlue {
+  fill: #1a66c9;
+}
+
+.packetWarm,
+.endWarm {
+  fill: #c2410c;
+}
+
+.mobileWire {
+  display: none;
+  width: 24px;
+  height: 40px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.arrowHead {
+  fill: none;
+  stroke: #1a66c9;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.targets {
+  display: grid;
+  gap: 10px;
+}
+
+.target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid #e6e3dc;
+  border-radius: 10px;
+  background: #fbfaf7;
+}
+
+.target img {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.target strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1d1d1f;
+}
+
+.target small {
+  display: block;
+  font-size: 12px;
+  color: #6e6e73;
+}
+
+/* phones: stack the origin, an arrow and the targets */
+@media (max-width: 600px) {
+  .graph {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .wires {
+    display: none;
+  }
+  .mobileWire {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire {
+    animation: none;
+  }
+  .packetBlue,
+  .packetWarm {
+    display: none;
+  }
+}

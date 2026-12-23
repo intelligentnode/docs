@@ -221,6 +221,13 @@ const config = {
             position: 'left',
           },
           {
+            // paid plugin and MCP server work: the services page with packages and prices
+            to: '/mcp-plugin-services',
+            label: 'Plugins & MCP',
+            position: 'right',
+            className: 'navbar-services',
+          },
+          {
             href: 'https://github.com/intelligentnode/Intelli',
             label: 'GitHub',
             position: 'right',

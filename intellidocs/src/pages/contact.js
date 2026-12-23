@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import KitSubscribe from '@site/src/components/KitSubscribe';
 import styles from './simple.module.css';
+import {SERVICES_PATH, trackServicesClick} from '@site/src/components/Services';
 
 const TEAM_EMAIL = 'intellinode.comp@gmail.com';
 const ALEX_EMAIL = 'alex@intellinode.ai';
@@ -33,6 +34,13 @@ export default function Contact() {
             {/* a plain followed link, so it also counts as a backlink to ahmadai.com */}
             <h2 className={styles.subhead}>Contact Ahmad Albarqawi</h2>
             <a href={AHMAD_SITE}>ahmadai.com</a>
+            <p className={styles.note}>
+              For paid plugin and MCP server work, see{' '}
+              <Link to={SERVICES_PATH} onClick={() => trackServicesClick('contact')}>
+                packages and prices
+              </Link>
+              .
+            </p>
           </section>
           <section className={styles.tile}>
             <h2>Share your AI use case</h2>

@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Features from '@site/src/components/features';
+import {BrandGraph, SERVICES_PATH, trackServicesClick} from '@site/src/components/Services';
 import KitSubscribe, {NEWSLETTER_LEAD, NEWSLETTER_TITLE} from '@site/src/components/KitSubscribe';
 import AhmadaiWelcome from '@site/src/components/AhmadaiWelcome';
 import interTight from '@site/src/fonts/inter-tight-latin.woff2';
@@ -138,6 +139,28 @@ function Details() {
   );
 }
 
+// Paid plugin and MCP server work, after the features. The button opens the services page with
+// the packages, prices and contact. The right side shows the brand graph (your brand to ChatGPT
+// and Claude), not the prices.
+function Services() {
+  return (
+    <section className={styles.services} aria-labelledby="services-title">
+      <div className={clsx(styles.wrap, styles.grid)}>
+        <div className={styles.servicesLead}>
+          <h2 id="services-title">Make your product work with ChatGPT and Claude</h2>
+          <p>We build compatible plugins and MCP servers for software companies, from first design to submission support.</p>
+          <Link className={styles.servicesButton} to={SERVICES_PATH} onClick={() => trackServicesClick('home')}>
+            See packages and prices <NextArrow />
+          </Link>
+        </div>
+        <div className={styles.servicesVisual}>
+          <BrandGraph />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     // wrapperClassName marks the home page, so custom.css can line the navbar and footer up with its grid
@@ -158,6 +181,7 @@ export default function Home() {
         <Header />
         <Details />
         <Features />
+        <Services />
       </main>
       {/* <KickwiseBanner /> */}
     </Layout>
